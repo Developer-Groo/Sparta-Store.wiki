@@ -19,6 +19,7 @@
 ### 📑 Constructor
 
 ~~~ java
+// ✅ Lombok 사용
 @RequiredArgsConstructor
 public class SomeClass {
 
@@ -36,7 +37,7 @@ public class SomeClass {
 ~~~ java
 @Getter
 @Entity
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor(access = AccessLevel.PROTECTED) // ✅ Lombok 사용
 public class SomeEntity {
 
     @Id
@@ -56,14 +57,14 @@ public class SomeEntity {
     private int age;
 
     // 🔒 private 생성자
-    private Review(String name, int age) {
+    private SomeEntity(String name, int age) {
         this.user = name;
         this.age = age;
     }
 
     // ✅ 정적 팩토리 메서드
-    public static Review toEntity(String name, int age) {
-        return new Review(name, age);
+    public static SomeEntity toEntity(String name, int age) {
+        return new SomeEntity(name, age);
     }
 }
 
@@ -71,9 +72,28 @@ public class SomeEntity {
 SomeEntity entity = SomeEntity.toEntity(name, age);
 ~~~
 
-- Custom 생성자는 정적 팩토리 메서드 패턴 사용
+- Custom 생성자 정적 팩토리 메서드 패턴 사용
 - 이름은 **`toEntity`** 사용
 
+<br>
+
+### 📑 Dto
+
+~~~ java
+public record SomeDto(Long id, String name) {
+
+    // ✅ DTO 를 생성하는 정적 메서드 (toDto)
+    public static SomeDto toDto(SomeEntity entity) {
+        return new SomeDto(entity.getId(), entity.getName());
+    }
+}
+~~~
+
+- Dto 는 record 사용
+- Custom 생성자 정적 팩토리 메서드 패턴 사용
+- 생성 메서드 이름 **`toDto()`**
+
+<br>
 
 
 
