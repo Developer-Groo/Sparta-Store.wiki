@@ -95,8 +95,16 @@ public record SomeDto(Long id, String name) {
 
 <br>
 
+### 📑 Controller
 
+~~~ java
+@GetMapping("/api")
+public ResponseEntity<String> getMethod() {
+    return ResponseEntity.status(HttpStatus.OK)
+        .body("OK");
+}
+~~~
 
-
+- **`ResponseEntity.ok()`** 대신 명시적으로 **`.status(HttpStatus.OK)`** 를 사용
 
 
