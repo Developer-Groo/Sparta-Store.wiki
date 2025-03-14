@@ -1,4 +1,4 @@
-### 📑 Commit Convention
+### 📑 Commit
 
 **`feat`** : 새로운 기능 추가
 
@@ -106,5 +106,53 @@ public ResponseEntity<String> getMethod() {
 ~~~
 
 - **`ResponseEntity.ok()`** 대신 명시적으로 **`.status(HttpStatus.OK)`** 를 사용
+
+<br>
+
+### 📑 @Transactional
+
+~~~ java
+
+@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true) // ✅ 클래스 레벨에서는 기본적으로 읽기 전용 트랜잭션 적용
+public class SomeService {
+
+    private final SomeRepository someRepository;
+
+    // ✅ 조회 메서드 (읽기 전용 트랜잭션 사용)
+    public List<SomeEntity> getAllData() {
+        return someRepository.findAll();
+    }
+
+    // ✅ 개별적으로 트랜잭션이 필요한 메서드 (쓰기 작업)
+    @Transactional
+    public SomeEntity createSomeEntity(RequestDto dto) {
+        return someRepository.save(SomeEntity.toEntity(dto.name, dto.age));
+    }
+}
+~~~
+
+- Class Level **`@Transactional(readOnly = true)`** 사용
+- Method Level **`@Transactional`** 사용
+
+<br>
+
+### 📑 New Line
+
+~~~ java
+// ☑️ 줄바꿈 X
+public void someMethod(String name, int age) {
+}
+
+// ✅ 모든 파라미터 줄바꿈 (파라미터 3개 이상부터)
+public void someMethod(
+        String name,
+	int age
+) {
+}
+~~~
+
+- 파라미터 3개 이상 부터 줄바꿈
 
 
